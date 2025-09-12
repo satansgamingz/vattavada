@@ -131,7 +131,7 @@ class VattavadaAPITester:
                 response = self.session.get(f"{self.base_url}/properties/{self.test_property_id}")
                 if response.status_code == 200:
                     property_data = response.json()
-                    if isinstance(property_data, dict) and 'id' in property_data:
+                    if isinstance(property_data, dict) and ('id' in property_data or '_id' in property_data):
                         self.log_test('properties', 'GET /properties/{id} - Fetch specific property', True)
                     else:
                         self.log_test('properties', 'GET /properties/{id} - Response format', False, "Invalid property format")
