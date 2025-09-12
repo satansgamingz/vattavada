@@ -254,9 +254,10 @@ class VattavadaAPITester:
             )
             if response.status_code == 200:
                 contact_response = response.json()
-                if isinstance(contact_response, dict) and 'id' in contact_response:
+                if isinstance(contact_response, dict) and ('id' in contact_response or '_id' in contact_response):
                     self.log_test('contact', 'POST /contact/ - Minimal data submission', True)
-                    self.created_ids['contacts'].append(contact_response['id'])
+                    contact_id = contact_response.get('id') or contact_response.get('_id')
+                    self.created_ids['contacts'].append(contact_id)
                 else:
                     self.log_test('contact', 'POST /contact/ - Minimal data format', False, "Invalid response format")
             else:
