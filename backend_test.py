@@ -280,7 +280,7 @@ class VattavadaAPITester:
                     
                     # Store an experience ID for later tests
                     if experiences:
-                        self.test_experience_id = experiences[0].get('id')
+                        self.test_experience_id = experiences[0].get('id') or experiences[0].get('_id')
                 else:
                     self.log_test('experiences', 'GET /experiences/ - Response format', False, "Response is not a list")
             else:
