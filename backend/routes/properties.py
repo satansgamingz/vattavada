@@ -4,6 +4,12 @@ from models.Property import PropertyService, Property, PropertyCreate, PropertyU
 from motor.motor_asyncio import AsyncIOMotorDatabase
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
+from dotenv import load_dotenv
+from pathlib import Path
+
+# Load environment variables
+ROOT_DIR = Path(__file__).parent.parent
+load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
