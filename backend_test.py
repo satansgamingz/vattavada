@@ -165,10 +165,11 @@ class VattavadaAPITester:
             )
             if response.status_code == 200:
                 booking_response = response.json()
-                if isinstance(booking_response, dict) and 'id' in booking_response:
+                if isinstance(booking_response, dict) and ('id' in booking_response or '_id' in booking_response):
                     self.log_test('bookings', 'POST /bookings/inquiry - Submit booking inquiry', True)
-                    self.created_ids['bookings'].append(booking_response['id'])
-                    print(f"   Created booking inquiry with ID: {booking_response['id']}")
+                    booking_id = booking_response.get('id') or booking_response.get('_id')
+                    self.created_ids['bookings'].append(booking_id)
+                    print(f"   Created booking inquiry with ID: {booking_id}")
                 else:
                     self.log_test('bookings', 'POST /bookings/inquiry - Response format', False, "Invalid response format")
             else:
