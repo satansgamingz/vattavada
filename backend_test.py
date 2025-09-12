@@ -78,7 +78,7 @@ class VattavadaAPITester:
                     
                     # Store a property ID for later tests
                     if properties:
-                        self.test_property_id = properties[0].get('id')
+                        self.test_property_id = properties[0].get('id') or properties[0].get('_id')
                 else:
                     self.log_test('properties', 'GET /properties/ - Response format', False, "Response is not a list")
             else:
