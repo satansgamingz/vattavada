@@ -339,10 +339,11 @@ class VattavadaAPITester:
             )
             if response.status_code == 200:
                 testimonial_response = response.json()
-                if isinstance(testimonial_response, dict) and 'id' in testimonial_response:
+                if isinstance(testimonial_response, dict) and ('id' in testimonial_response or '_id' in testimonial_response):
                     self.log_test('testimonials', 'POST /testimonials/ - Submit new testimonial', True)
-                    self.created_ids['testimonials'].append(testimonial_response['id'])
-                    print(f"   Created testimonial with ID: {testimonial_response['id']}")
+                    testimonial_id = testimonial_response.get('id') or testimonial_response.get('_id')
+                    self.created_ids['testimonials'].append(testimonial_id)
+                    print(f"   Created testimonial with ID: {testimonial_id}")
                 else:
                     self.log_test('testimonials', 'POST /testimonials/ - Response format', False, "Invalid response format")
             else:
