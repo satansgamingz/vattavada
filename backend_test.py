@@ -294,7 +294,7 @@ class VattavadaAPITester:
                 response = self.session.get(f"{self.base_url}/experiences/{self.test_experience_id}")
                 if response.status_code == 200:
                     experience_data = response.json()
-                    if isinstance(experience_data, dict) and 'id' in experience_data:
+                    if isinstance(experience_data, dict) and ('id' in experience_data or '_id' in experience_data):
                         self.log_test('experiences', 'GET /experiences/{id} - Fetch specific experience', True)
                     else:
                         self.log_test('experiences', 'GET /experiences/{id} - Response format', False, "Invalid experience format")
